@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seu 2027 começa aqui</title>
+<meta name="claude:search" content="Leitura de numerologia para entretenimento sobre 2027, calculada a partir do nome e da data de nascimento.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#efeaf6;--card:#fff;--ink:#241640;--soft:#5d5078;--gold:#8a5d00;--line:#cabfe0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#170f2e;--card:#241844;--ink:#f3eeff;--soft:#b9acd8;--gold:#f0c35a;--line:#46356f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#170f2e;--card:#241844;--ink:#f3eeff;--soft:#b9acd8;--gold:#f0c35a;--line:#46356f}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:28px 18px}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:2.3rem;margin:0 0 8px}
+h2{font-size:1.15rem;color:var(--gold);margin:20px 0 4px}
+p{margin:0 0 10px}
+label{display:block;font-weight:600;margin-top:14px}
+input,select,button{width:100%;font:inherit;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:4px}
+button{background:var(--gold);color:var(--bg);border:0;font-weight:600;margin-top:18px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#res{margin-top:28px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:120px 120px 14px 14px;background:var(--card);padding:44px 20px 22px}
+#letras{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+#letras span{min-width:28px;text-align:center;font:1.2rem 'Young Serif',serif;color:var(--soft);border-bottom:2px solid var(--line)}
+#letras .on{color:var(--gold);border-color:var(--gold);font-size:1.7rem}
+.lock{filter:blur(6px);user-select:none}
+small{display:block;color:var(--soft);margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>Seu 2027 começa aqui</h1>
+<p>Numerologia do seu nome e da sua data de nascimento.</p>
+<label for="nome">Primeiro nome</label>
+<input id="nome" autocomplete="given-name" maxlength="20">
+<label for="data">Data de nascimento</label>
+<input id="data" type="date" min="1920-01-01" max="2009-12-31">
+<label for="foco">O que você mais quer saber?</label>
+<select id="foco"><option value="0">Amor</option><option value="1">Dinheiro</option><option value="2">Trabalho</option></select>
+<button id="ver">Ver minha leitura</button>
+<p id="erro" role="alert"></p>
+<section id="res" hidden>
+<div id="letras"></div>
+<div id="previa"></div>
+<div id="resto"></div>
+</section>
+<small>Numerologia para entretenimento. Não prevê acontecimentos.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const abertura=["Seu ano começa pedindo coragem: algo que você vinha adiando volta a chamar.","Há um clima de virada: o que parecia parado tende a ganhar movimento.","Sua leitura fala em escolhas: menos portas abertas, e melhores.","2027 convida você a aparecer mais e a se explicar menos.","Um ciclo pede encerramento para que outro tenha espaço."];
+const amor={começo:["No amor, a iniciativa é sua. Uma conversa sincera pode mudar o tom de tudo.","Alguém perto pode merecer um segundo olhar. Vá sem pressa."],meio:["Seu coração pede equilíbrio: dar e receber na mesma medida.","Um reencontro, mesmo que consigo, tende a marcar o ano."],fim:["O ano favorece a calma: vínculos firmes valem mais que emoção rápida.","Diga o que você quer. O silêncio tem custado caro."]};
+const dinheiro=["Organize antes de ampliar: um pequeno vazamento merece atenção.","Uma habilidade sua pode virar renda se você mostrar para mais gente.","Paciência conta: metas menores e constantes rendem mais que um grande salto.","Antes de assumir parcela nova, dê uma semana para a ideia.","Bom ano para negociar o que você aceitou sem perguntar."];
+const trabalho=["Comece algo com seu nome na frente.","Parcerias pedem combinados claros.","Sua criatividade quer palco.","Construa base: rotina é sua aliada.","Mudanças pedem jogo de cintura.","Cuide de quem caminha com você, sem carregar tudo.","Estude antes de decidir.","Peça o reconhecimento que você merece.","Termine o que ficou pela metade."];
+const meses=["Escolha uma prioridade.","Ouça antes de responder.","Mostre uma ideia.","Arrume o que está solto.","Aceite uma mudança pequena.","Procure quem faz falta.","Descanse sem culpa.","Cobre o que é justo.","Encerre uma pendência.","Faça um primeiro convite.","Confie no que você aprendeu.","Celebre o que andou."];
+const signos=[["Capricórnio",19],["Aquário",18],["Peixes",20],["Áries",19],["Touro",20],["Gêmeos",20],["Câncer",22],["Leão",22],["Virgem",22],["Libra",22],["Escorpião",21],["Sagitário",21]];
+const reduz=n=>(n-1)%9+1;
+function gerar(){
+  const nome=$('nome').value.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase();
+  const data=$('data').value;
+  if(nome.length<2||!data||!$('data').checkValidity()){$('res').hidden=true;$('erro').textContent='Preencha o primeiro nome e uma data de nascimento válida (maiores de 18 anos).';return}
+  $('erro').textContent='';
+  const [a,m,d]=data.split('-').map(Number);
+  const meio=Math.floor(nome.length/2), l1=nome.charCodeAt(0)-65, l2=nome.charCodeAt(meio)-65;
+  const periodo=m<=4?'começo':m<=8?'meio':'fim';
+  const signo=signos[d<=signos[m-1][1]?m-1:m%12][0];
+  const ano=reduz(d+m+11);
+  $('letras').replaceChildren(...[...nome].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i===0||i===meio)s.className='on';return s}));
+  $('previa').innerHTML=`<p><b>${signo}, ano pessoal ${ano}.</b> A letra ${nome[0]} abre seu nome e a letra ${nome[meio]} está no centro dele. Você nasceu no ${periodo} do ano.</p><p>${abertura[(l1+d)%abertura.length]}</p>`;
+  const blocos=[["Amor",amor[periodo][(l1+l2+d)%2]],["Dinheiro",dinheiro[(l2+a)%dinheiro.length]],["Trabalho",trabalho[ano-1]]];
+  blocos.unshift(...blocos.splice(+$('foco').value,1));
+  const nomesMes=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  $('resto').innerHTML=blocos.map(b=>`<h2>${b[0]}</h2><p>${b[1]}</p>`).join('')+'<h2>Mês a mês</h2>'+nomesMes.map((n,i)=>`<p><b>${n}:</b> ${meses[(i+ano+l1)%12]}</p>`).join('');
+  $('res').hidden=false;
+  $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$('ver').onclick=gerar;
+</script>
+</body>
+</html>
