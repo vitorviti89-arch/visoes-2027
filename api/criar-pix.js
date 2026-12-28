@@ -24,7 +24,11 @@ export default async function handler(req, res) {
       }),
     });
     const j = await r.json();
-    if (!r.ok || !j.data) return res.status(502).json({ erro: "pix não gerado" });
+    if (!r.ok || !j.data) {
+      // Registra a resposta da AbacatePay nos logs (sem a chave)
+      console.error("AbacatePay recusou o Pix:", r.status, JSON.stringify(j));
+      return res.status(502).json({ erro: "pix não gerado" });
+    }
 
     return res.status(200).json({
       id: j.data.id,
