@@ -27,10 +27,50 @@ button{background:var(--gold);color:var(--bg);border:0;font-weight:600;margin-to
 #letras .on{color:var(--gold);border-color:var(--gold);font-size:1.7rem}
 .lock{filter:blur(6px);user-select:none}
 small{display:block;color:var(--soft);margin-top:22px}
+
+.orbita{display:flex;justify-content:center;margin:8px 0 24px}
+@media (min-width:760px){main{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.orbita{margin:40px 0 0}}
+h1{font-size:2.8rem}
+
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes brilho{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.orbita svg{overflow:visible}
+.orbita .anel{transform-origin:160px 160px;animation:girar 60s linear infinite}
+.orbita .nucleo{transform-origin:160px 160px;animation:brilho 4s ease-in-out infinite}
+#res:not([hidden]){animation:entrar .6s ease both}
+h1{background:linear-gradient(100deg,#f3eeff 0%,#f0c35a 50%,#f3eeff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s ease-in-out infinite}
+button{transition:transform .15s ease,filter .15s ease}
+button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{position:relative;overflow-x:hidden}
+.estrelas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.estrela{position:absolute;width:3px;height:3px;border-radius:50%;background:#f0c35a;opacity:0;animation:subir linear infinite}
+@keyframes subir{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
+main{position:relative;z-index:1}
+button,input,select{border-radius:12px}
+button{background:linear-gradient(135deg,#f0c35a,#c98a1b);color:#170f2e;letter-spacing:.2px;box-shadow:0 8px 24px -8px rgba(240,195,90,.55),inset 0 1px 0 rgba(255,255,255,.35);border:0;position:relative;overflow:hidden}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+button:hover::after{transform:translateX(120%)}
+button:hover{box-shadow:0 12px 28px -8px rgba(240,195,90,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+input,select{background:rgba(36,24,68,.85);border:1px solid #46356f;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:#f0c35a;box-shadow:0 0 0 3px rgba(240,195,90,.18);outline:none}
 </style>
 </head>
 <body>
+<div class="estrelas" aria-hidden="true"><span class="estrela" style="left:0%;animation-duration:9s;animation-delay:0.0s;width:2px;height:2px"></span><span class="estrela" style="left:37%;animation-duration:11s;animation-delay:10.7s;width:3px;height:3px"></span><span class="estrela" style="left:74%;animation-duration:13s;animation-delay:9.4s;width:4px;height:4px"></span><span class="estrela" style="left:11%;animation-duration:15s;animation-delay:8.1s;width:2px;height:2px"></span><span class="estrela" style="left:48%;animation-duration:17s;animation-delay:6.8s;width:3px;height:3px"></span><span class="estrela" style="left:85%;animation-duration:19s;animation-delay:5.5s;width:4px;height:4px"></span><span class="estrela" style="left:22%;animation-duration:21s;animation-delay:4.199999999999999s;width:2px;height:2px"></span><span class="estrela" style="left:59%;animation-duration:9s;animation-delay:2.9000000000000004s;width:3px;height:3px"></span><span class="estrela" style="left:96%;animation-duration:11s;animation-delay:1.5999999999999996s;width:4px;height:4px"></span><span class="estrela" style="left:33%;animation-duration:13s;animation-delay:0.29999999999999893s;width:2px;height:2px"></span><span class="estrela" style="left:70%;animation-duration:15s;animation-delay:11.0s;width:3px;height:3px"></span><span class="estrela" style="left:7%;animation-duration:17s;animation-delay:9.7s;width:4px;height:4px"></span><span class="estrela" style="left:44%;animation-duration:19s;animation-delay:8.399999999999999s;width:2px;height:2px"></span><span class="estrela" style="left:81%;animation-duration:21s;animation-delay:7.099999999999998s;width:3px;height:3px"></span><span class="estrela" style="left:18%;animation-duration:9s;animation-delay:5.800000000000001s;width:4px;height:4px"></span><span class="estrela" style="left:55%;animation-duration:11s;animation-delay:4.5s;width:2px;height:2px"></span><span class="estrela" style="left:92%;animation-duration:13s;animation-delay:3.1999999999999993s;width:3px;height:3px"></span><span class="estrela" style="left:29%;animation-duration:15s;animation-delay:1.8999999999999986s;width:4px;height:4px"></span><span class="estrela" style="left:66%;animation-duration:17s;animation-delay:0.5999999999999979s;width:2px;height:2px"></span><span class="estrela" style="left:3%;animation-duration:19s;animation-delay:11.3s;width:3px;height:3px"></span><span class="estrela" style="left:40%;animation-duration:21s;animation-delay:10.0s;width:4px;height:4px"></span><span class="estrela" style="left:77%;animation-duration:9s;animation-delay:8.7s;width:2px;height:2px"></span><span class="estrela" style="left:14%;animation-duration:11s;animation-delay:7.399999999999999s;width:3px;height:3px"></span><span class="estrela" style="left:51%;animation-duration:13s;animation-delay:6.099999999999998s;width:4px;height:4px"></span><span class="estrela" style="left:88%;animation-duration:15s;animation-delay:4.799999999999997s;width:2px;height:2px"></span><span class="estrela" style="left:25%;animation-duration:17s;animation-delay:3.5s;width:3px;height:3px"></span><span class="estrela" style="left:62%;animation-duration:19s;animation-delay:2.1999999999999957s;width:4px;height:4px"></span><span class="estrela" style="left:99%;animation-duration:21s;animation-delay:0.8999999999999986s;width:2px;height:2px"></span></div>
 <main>
+<div class="orbita" aria-hidden="true">
+<svg viewBox="0 0 320 320" width="320" height="320">
+<circle class="anel" cx="160" cy="160" r="140" fill="none" stroke="#46356f" stroke-width="1.5" stroke-dasharray="3 7"/>
+<circle cx="160" cy="160" r="90" fill="none" stroke="#46356f" stroke-width="1"/>
+<text class="nucleo" x="160" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#f0c35a">2027</text>
+<g font-family="Georgia,serif" font-size="20" fill="#b9acd8" text-anchor="middle">
+<text x="160" y="28">9</text><text x="235" y="48">1</text><text x="284" y="125">2</text><text x="284" y="206">3</text><text x="235" y="290">4</text><text x="160" y="308">5</text><text x="85" y="290">6</text><text x="36" y="206">7</text><text x="36" y="125">8</text>
+</g>
+</svg>
+</div>
 <h1>Seu 2027 começa aqui</h1>
 <p>Numerologia do seu nome e da sua data de nascimento.</p>
 <label for="nome">Primeiro nome</label>
@@ -47,38 +87,47 @@ small{display:block;color:var(--soft);margin-top:22px}
 <div id="previa"></div>
 <label for="contato">WhatsApp ou e-mail para receber a leitura</label><input id="contato" autocomplete="email">
 <div id="resto" hidden></div>
-<a href="https://app.abacatepay.com/pay/bill_R5wX5K6UTfyTj2G2eCyjhFJb" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--gold);color:var(--bg);padding:13px;border-radius:10px;font-weight:600;text-decoration:none;margin-top:18px">Pagar R$ 4,50 pela leitura completa</a>
+<button id="pagar" style="display:block;width:100%;background:var(--gold);color:var(--bg);padding:13px;border-radius:10px;font-weight:600;border:0;margin-top:18px">Pagar R$ 4,50 pela leitura completa</button><div id="pix" hidden></div><button id="liberar" hidden style="display:block;width:100%;margin-top:14px">Ver minha leitura completa</button><div id="completa" hidden></div>
 </section>
 <small>Numerologia para entretenimento. Não prevê acontecimentos.</small>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const abertura=["Seu ano começa pedindo coragem: algo que você vinha adiando volta a chamar.","Há um clima de virada: o que parecia parado tende a ganhar movimento.","Sua leitura fala em escolhas: menos portas abertas, e melhores.","2027 convida você a aparecer mais e a se explicar menos.","Um ciclo pede encerramento para que outro tenha espaço."];
-const amor={começo:["No amor, a iniciativa é sua. Uma conversa sincera pode mudar o tom de tudo.","Alguém perto pode merecer um segundo olhar. Vá sem pressa."],meio:["Seu coração pede equilíbrio: dar e receber na mesma medida.","Um reencontro, mesmo que consigo, tende a marcar o ano."],fim:["O ano favorece a calma: vínculos firmes valem mais que emoção rápida.","Diga o que você quer. O silêncio tem custado caro."]};
-const dinheiro=["Organize antes de ampliar: um pequeno vazamento merece atenção.","Uma habilidade sua pode virar renda se você mostrar para mais gente.","Paciência conta: metas menores e constantes rendem mais que um grande salto.","Antes de assumir parcela nova, dê uma semana para a ideia.","Bom ano para negociar o que você aceitou sem perguntar."];
-const trabalho=["Comece algo com seu nome na frente.","Parcerias pedem combinados claros.","Sua criatividade quer palco.","Construa base: rotina é sua aliada.","Mudanças pedem jogo de cintura.","Cuide de quem caminha com você, sem carregar tudo.","Estude antes de decidir.","Peça o reconhecimento que você merece.","Termine o que ficou pela metade."];
-const meses=["Escolha uma prioridade.","Ouça antes de responder.","Mostre uma ideia.","Arrume o que está solto.","Aceite uma mudança pequena.","Procure quem faz falta.","Descanse sem culpa.","Cobre o que é justo.","Encerre uma pendência.","Faça um primeiro convite.","Confie no que você aprendeu.","Celebre o que andou."];
-const signos=[["Capricórnio",19],["Aquário",18],["Peixes",20],["Áries",19],["Touro",20],["Gêmeos",20],["Câncer",22],["Leão",22],["Virgem",22],["Libra",22],["Escorpião",21],["Sagitário",21]];
-const reduz=n=>(n-1)%9+1;
-function gerar(){
-  const nome=$('nome').value.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase();
-  const data=$('data').value;
-  if(nome.length<2||!data||!$('data').checkValidity()){$('res').hidden=true;$('erro').textContent='Preencha o primeiro nome e uma data de nascimento válida (maiores de 18 anos).';return}
+let cobranca=null, dadosUsuario=null, timer=null;
+$('ver').onclick=async()=>{
+  const nome=$('nome').value, data=$('data').value, foco=$('foco').value;
+  if(!nome||!data){ $('erro').textContent='Preencha nome e data.'; return; }
   $('erro').textContent='';
-  const [a,m,d]=data.split('-').map(Number);
-  const meio=Math.floor(nome.length/2), l1=nome.charCodeAt(0)-65, l2=nome.charCodeAt(meio)-65;
-  const periodo=m<=4?'começo':m<=8?'meio':'fim';
-  const signo=signos[d<=signos[m-1][1]?m-1:m%12][0];
-  const ano=reduz(d+m+11);
-  $('letras').replaceChildren(...[...nome].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i===0||i===meio)s.className='on';return s}));
-  $('previa').innerHTML=`<p><b>${signo}, ano pessoal ${ano}.</b> A letra ${nome[0]} abre seu nome e a letra ${nome[meio]} está no centro dele. Você nasceu no ${periodo} do ano.</p><p>${abertura[(l1+d)%abertura.length]}</p>`;
-  const blocos=[["Amor",amor[periodo][(l1+l2+d)%2]],["Dinheiro",dinheiro[(l2+a)%dinheiro.length]],["Trabalho",trabalho[ano-1]]];
-  blocos.unshift(...blocos.splice(+$('foco').value,1));
-  const nomesMes=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  dadosUsuario={nome,data,foco};
+  const r=await fetch('/api/leitura',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previaApenas:true,nome,data,foco})});
+  // A prévia não exige pagamento: mostra só signo e ano pessoal
+  const j=await r.json().catch(()=>null);
+  if(!j||!j.previa){ $('erro').textContent='Não consegui montar a prévia.'; return; }
+  $('previa').innerHTML=`<p><b>${j.previa.signo}, ano pessoal ${j.previa.anoPessoal}.</b> ${j.previa.abertura}</p>`;
   $('res').hidden=false;
-  $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+$('pagar').onclick=async()=>{
+  $('erro').textContent='';
+  const r=await fetch('/api/criar-pix',{method:'POST'});
+  const j=await r.json().catch(()=>null);
+  if(!j||!j.id){ $('pix').hidden=false; $('pix').innerHTML='<p>Não conseguimos gerar o Pix agora. Nada foi cobrado. Tente em alguns minutos.</p>'; return; }
+  cobranca=j.id;
+  $('pix').hidden=false;
+  $('pix').innerHTML=`<img alt="QR Code Pix" src="data:image/png;base64,${j.brCodeBase64}" style="max-width:220px;background:#fff;padding:8px;border-radius:8px"><p>Pix copia e cola:</p><textarea readonly style="width:100%;height:80px">${j.brCode}</textarea><p id="status">Aguardando o pagamento...</p>`;
+  timer=setInterval(checar,5000);
+};
+async function checar(){
+  const r=await fetch('/api/verificar?id='+encodeURIComponent(cobranca));
+  const j=await r.json().catch(()=>null);
+  if(j&&j.pago){ clearInterval(timer); $('status').textContent='Pagamento confirmado.'; $('liberar').hidden=false; }
 }
-$('ver').onclick=gerar;
+$('liberar').onclick=async()=>{
+  const r=await fetch('/api/leitura',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cobranca,...dadosUsuario})});
+  if(r.status===402){ $('completa').hidden=false; $('completa').textContent='Pagamento ainda não confirmado.'; return; }
+  const j=await r.json();
+  $('completa').hidden=false;
+  $('completa').innerHTML=j.secoes.map(([t,x])=>`<h2>${t}</h2><p>${x}</p>`).join('')+'<h2>Mês a mês</h2>'+j.mesAMes.map(m=>`<p><b>${m.mes}:</b> ${m.conselho}</p>`).join('');
+};
 </script>
 </body>
 </html>
