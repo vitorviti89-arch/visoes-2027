@@ -42,9 +42,12 @@ small{display:block;color:var(--soft);margin-top:22px}
 <button id="ver">Ver minha leitura</button>
 <p id="erro" role="alert"></p>
 <section id="res" hidden>
+<p>Prévia gratuita. A leitura completa é enviada para o contato acima após a confirmação do pagamento.</p>
 <div id="letras"></div>
 <div id="previa"></div>
-<div id="resto"></div>
+<label for="contato">WhatsApp ou e-mail para receber a leitura</label><input id="contato" autocomplete="email">
+<div id="resto" hidden></div>
+<a href="https://app.abacatepay.com/pay/bill_R5wX5K6UTfyTj2G2eCyjhFJb" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--gold);color:var(--bg);padding:13px;border-radius:10px;font-weight:600;text-decoration:none;margin-top:18px">Pagar R$ 4,50 pela leitura completa</a>
 </section>
 <small>Numerologia para entretenimento. Não prevê acontecimentos.</small>
 </main>
@@ -72,7 +75,6 @@ function gerar(){
   const blocos=[["Amor",amor[periodo][(l1+l2+d)%2]],["Dinheiro",dinheiro[(l2+a)%dinheiro.length]],["Trabalho",trabalho[ano-1]]];
   blocos.unshift(...blocos.splice(+$('foco').value,1));
   const nomesMes=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-  $('resto').innerHTML=blocos.map(b=>`<h2>${b[0]}</h2><p>${b[1]}</p>`).join('')+'<h2>Mês a mês</h2>'+nomesMes.map((n,i)=>`<p><b>${n}:</b> ${meses[(i+ano+l1)%12]}</p>`).join('');
   $('res').hidden=false;
   $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
